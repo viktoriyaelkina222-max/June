@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Прогноз на июнь 2026 | Виктория Елькина</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #06060F;
+  --deep: #0D0D1A;
+  --gold: #C4A35A;
+  --gold-light: #E2C07A;
+  --gold-border: rgba(196,163,90,0.25);
+  --white: #F0EBE0;
+  --white-dim: rgba(240,235,224,0.6);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--white); font-family: 'Jost', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+/* CANVAS BG */
+#space-canvas { position: fixed; inset: 0; z-index: 0; }
+
+.page-wrapper { position: relative; z-index: 1; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: center;
+  padding: 80px 8% 80px;
+  position: relative;
+}
+.hero-eyebrow {
+  font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(60px, 10vw, 110px);
+  font-weight: 300; line-height: 0.9;
+  color: var(--white); margin-bottom: 8px;
+}
+.hero h1 em { font-style: italic; color: var(--gold); display: block; }
+.hero-year {
+  font-size: clamp(16px, 2.5vw, 24px); font-weight: 200;
+  letter-spacing: 10px; color: var(--white-dim);
+  margin-bottom: 32px; text-transform: uppercase;
+}
+.hero-desc { font-size: 14px; line-height: 1.8; color: var(--white-dim); max-width: 400px; margin-bottom: 48px; }
+.hero-scroll {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--gold); font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+.hero-scroll::after { content: '↓'; font-size: 18px; }
+@keyframes scrollBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+/* EVENTS BAR */
+.events-bar {
+  background: rgba(196,163,90,0.04);
+  border-top: 1px solid var(--gold-border);
+  border-bottom: 1px solid var(--gold-border);
+  padding: 18px 24px; overflow-x: auto;
+}
+.events-inner {
+  display: flex; gap: 28px; max-width: 1000px;
+  margin: 0 auto; justify-content: center; flex-wrap: wrap;
+}
+.event-item { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 12px; }
+.event-date { color: var(--gold); font-weight: 500; letter-spacing: 1px; }
+.event-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gold); opacity: 0.4; }
+.event-name { color: var(--white-dim); }
+
+/* SELECTOR */
+.selector-section { max-width: 900px; margin: 0 auto; padding: 80px 24px 40px; }
+.section-header { text-align: center; margin-bottom: 48px; }
+.section-label {
+  font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+}
+.section-label::before, .section-label::after { content: ''; width: 40px; height: 1px; background: var(--gold-border); }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 5vw, 52px); font-weight: 300; }
+.section-sub { font-size: 13px; color: var(--white-dim); margin-top: 10px; line-height: 1.7; }
+
+.zodiac-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+@media(max-width:600px){ .zodiac-grid{grid-template-columns:repeat(3,1fr)} }
+@media(max-width:380px){ .zodiac-grid{grid-template-columns:repeat(2,1fr)} }
+
+.sign-btn {
+  background: rgba(240,235,224,0.03);
+  border: 1px solid rgba(240,235,224,0.07);
+  border-radius: 10px; padding: 18px 10px 14px;
+  cursor: pointer; text-align: center;
+  transition: all 0.3s ease;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  font-family: 'Jost', sans-serif; position: relative; overflow: hidden;
+}
+.sign-btn::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(196,163,90,0.1) 0%, transparent 70%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.sign-btn:hover { border-color: var(--gold-border); transform: translateY(-2px); }
+.sign-btn:hover::before { opacity: 1; }
+.sign-btn.active {
+  border-color: var(--gold);
+  background: rgba(196,163,90,0.07);
+  box-shadow: 0 0 24px rgba(196,163,90,0.12);
+  transform: translateY(-2px);
+}
+.sign-btn.active::before { opacity: 1; }
+.sign-glyph { font-size: 24px; line-height: 1; }
+.sign-name { font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+.sign-dates { font-size: 9px; color: var(--white-dim); }
+
+/* RESULT */
+.result-section { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+.result-card { display: none; animation: fadeUp 0.6s ease forwards; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+.result-header { text-align: center; padding: 56px 24px 44px; position: relative; }
+.result-header::before {
+  content: ''; position: absolute;
+  width: 280px; height: 280px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,163,90,0.07) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+}
+.result-glyph {
+  font-size: 60px; display: block; margin-bottom: 14px;
+  filter: drop-shadow(0 0 18px rgba(196,163,90,0.45));
+  position: relative;
+}
+.result-sign-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5.5vw, 60px); font-weight: 300;
+  position: relative;
+}
+.result-sign-title em { font-style: italic; color: var(--gold); }
+.result-subtitle {
+  font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--white-dim); margin-top: 8px; position: relative;
+}
+
+.timeline { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-bottom: 2px; }
+@media(max-width:680px){ .timeline{grid-template-columns:1fr} }
+
+.period-card {
+  background: rgba(13,13,26,0.85); border: 1px solid rgba(240,235,224,0.07);
+  padding: 32px 26px; position: relative; overflow: hidden;
+}
+.period-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.35;
+}
+.period-label {
+  font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 6px;
+  display: flex; align-items: center; gap: 8px;
+}
+.period-label::after { content: ''; flex: 1; height: 1px; background: var(--gold-border); }
+.period-dates {
+  font-family: 'Cormorant Garamond', serif; font-size: 20px;
+  font-weight: 300; color: var(--white); margin-bottom: 16px;
+}
+.period-text { font-size: 14px; line-height: 1.85; color: rgba(240,235,224,0.72); }
+.period-text strong { color: var(--gold-light); font-weight: 400; }
+
+.energy-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-bottom: 2px; }
+@media(max-width:680px){ .energy-row{grid-template-columns:1fr} }
+.energy-card {
+  background: rgba(196,163,90,0.04); border: 1px solid var(--gold-border);
+  padding: 18px 22px; display: flex; align-items: center; gap: 14px;
+}
+.energy-icon { font-size: 20px; flex-shrink: 0; }
+.energy-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--white-dim); margin-bottom: 3px; }
+.energy-value { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--gold-light); }
+
+.disclaimer {
+  background: rgba(58,107,158,0.06); border: 1px solid rgba(58,107,158,0.18);
+  border-radius: 10px; padding: 20px 22px; margin-top: 28px;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.disclaimer-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+.disclaimer-text { font-size: 13px; line-height: 1.7; color: var(--white-dim); }
+.disclaimer-text strong { color: var(--white); font-weight: 400; }
+
+/* CTA */
+.cta-section {
+  position: relative; padding: 100px 24px; text-align: center; overflow: hidden;
+}
+.cta-section::after {
+  content: ''; position: absolute;
+  width: 800px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
+  top: 0; left: 50%; transform: translateX(-50%);
+}
+.cta-inner { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; }
+.cta-eyebrow { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 5.5vw, 58px); font-weight: 300;
+  line-height: 1.1; margin-bottom: 18px;
+}
+.cta-title em { font-style: italic; color: var(--gold); }
+.cta-text { font-size: 14px; color: var(--white-dim); line-height: 1.8; margin-bottom: 36px; }
+.cta-btn {
+  display: inline-block; border: 1px solid var(--gold);
+  color: var(--gold); text-decoration: none;
+  padding: 17px 50px; font-size: 11px; font-weight: 500;
+  letter-spacing: 4px; text-transform: uppercase;
+  transition: all 0.4s ease; position: relative; overflow: hidden;
+  font-family: 'Jost', sans-serif;
+}
+.cta-btn::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--gold); transform: translateX(-100%); transition: transform 0.4s ease;
+}
+.cta-btn span { position: relative; z-index: 1; }
+.cta-btn:hover { color: var(--black); }
+.cta-btn:hover::before { transform: translateX(0); }
+.cta-note { margin-top: 18px; font-size: 11px; color: rgba(240,235,224,0.22); letter-spacing: 1px; }
+
+/* FOOTER */
+.author-section {
+  border-top: 1px solid rgba(240,235,224,0.07);
+  padding: 56px 24px; text-align: center;
+}
+.author-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; margin-bottom: 4px; }
+.author-title { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.author-bio { font-size: 13px; color: var(--white-dim); line-height: 1.75; max-width: 460px; margin: 0 auto; }
+
+footer { border-top: 1px solid rgba(240,235,224,0.07); padding: 28px 24px; text-align: center; }
+.footer-legal { font-size: 11px; color: rgba(240,235,224,0.22); line-height: 2; }
+.footer-link { color: rgba(196,163,90,0.45); text-decoration: none; font-size: 11px; transition: color 0.2s; }
+.footer-link:hover { color: var(--gold); }
+.footer-divider { width: 36px; height: 1px; background: var(--gold-border); margin: 14px auto; }
+</style>
+</head>
+<body>
+
+<canvas id="space-canvas"></canvas>
+
+<div class="page-wrapper">
+
+  <section class="hero">
+    <div class="hero-eyebrow">Астропрогноз · Виктория Елькина</div>
+    <h1>Июнь<em>2026</em></h1>
+    <div class="hero-year">Что несёт этот месяц</div>
+    <p class="hero-desc">Выберите свой знак зодиака — и узнайте, как ключевые события июня повлияют на вашу жизнь, деньги и отношения.</p>
+    <div class="hero-scroll">выберите знак</div>
+  </section>
+
+  <div class="events-bar">
+    <div class="events-inner">
+      <div class="event-item"><span class="event-date">9 июня</span><span class="event-dot"></span><span class="event-name">Венера + Юпитер — день удачи</span></div>
+      <div class="event-item"><span class="event-date">13 июня</span><span class="event-dot"></span><span class="event-name">Венера входит во Льва</span></div>
+      <div class="event-item"><span class="event-date">15 июня</span><span class="event-dot"></span><span class="event-name">Новолуние в Близнецах</span></div>
+      <div class="event-item"><span class="event-date">28 июня</span><span class="event-dot"></span><span class="event-name">Марс входит в Близнецов</span></div>
+      <div class="event-item"><span class="event-date">29 июня</span><span class="event-dot"></span><span class="event-name">Меркурий уходит в ретро</span></div>
+      <div class="event-item"><span class="event-date">30 июня</span><span class="event-dot"></span><span class="event-name">Полнолуние в Козероге + Юпитер во Льве</span></div>
+    </div>
+  </div>
+
+  <div class="selector-section">
+    <div class="section-header">
+      <div class="section-label">Ваш знак</div>
+      <h2 class="section-title">Выберите своё Солнце</h2>
+      <p class="section-sub">Знак по дате рождения — тот, который вы знаете как «свой»</p>
+    </div>
+    <div class="zodiac-grid">
+      <button class="sign-btn" data-sign="aries" onclick="showResult('aries')"><span class="sign-glyph">♈</span><span class="sign-name">Овен</span><span class="sign-dates">21.03 — 19.04</span></button>
+      <button class="sign-btn" data-sign="taurus" onclick="showResult('taurus')"><span class="sign-glyph">♉</span><span class="sign-name">Телец</span><span class="sign-dates">20.04 — 20.05</span></button>
+      <button class="sign-btn" data-sign="gemini" onclick="showResult('gemini')"><span class="sign-glyph">♊</span><span class="sign-name">Близнецы</span><span class="sign-dates">21.05 — 20.06</span></button>
+      <button class="sign-btn" data-sign="cancer" onclick="showResult('cancer')"><span class="sign-glyph">♋</span><span class="sign-name">Рак</span><span class="sign-dates">21.06 — 22.07</span></button>
+      <button class="sign-btn" data-sign="leo" onclick="showResult('leo')"><span class="sign-glyph">♌</span><span class="sign-name">Лев</span><span class="sign-dates">23.07 — 22.08</span></button>
+      <button class="sign-btn" data-sign="virgo" onclick="showResult('virgo')"><span class="sign-glyph">♍</span><span class="sign-name">Дева</span><span class="sign-dates">23.08 — 22.09</span></button>
+      <button class="sign-btn" data-sign="libra" onclick="showResult('libra')"><span class="sign-glyph">♎</span><span class="sign-name">Весы</span><span class="sign-dates">23.09 — 22.10</span></button>
+      <button class="sign-btn" data-sign="scorpio" onclick="showResult('scorpio')"><span class="sign-glyph">♏</span><span class="sign-name">Скорпион</span><span class="sign-dates">23.10 — 21.11</span></button>
+      <button class="sign-btn" data-sign="sagittarius" onclick="showResult('sagittarius')"><span class="sign-glyph">♐</span><span class="sign-name">Стрелец</span><span class="sign-dates">22.11 — 21.12</span></button>
+      <button class="sign-btn" data-sign="capricorn" onclick="showResult('capricorn')"><span class="sign-glyph">♑</span><span class="sign-name">Козерог</span><span class="sign-dates">22.12 — 19.01</span></button>
+      <button class="sign-btn" data-sign="aquarius" onclick="showResult('aquarius')"><span class="sign-glyph">♒</span><span class="sign-name">Водолей</span><span class="sign-dates">20.01 — 18.02</span></button>
+      <button class="sign-btn" data-sign="pisces" onclick="showResult('pisces')"><span class="sign-glyph">♓</span><span class="sign-name">Рыбы</span><span class="sign-dates">19.02 — 20.03</span></button>
+    </div>
+  </div>
+
+  <div class="result-section">
+    <div class="result-card" id="result-card">
+      <div class="result-header">
+        <span class="result-glyph" id="r-glyph"></span>
+        <div class="result-sign-title">Прогноз для <em id="r-name"></em></div>
+        <div class="result-subtitle">Июнь 2026 · Три периода месяца</div>
+      </div>
+      <div class="timeline">
+        <div class="period-card">
+          <div class="period-label">Начало месяца</div>
+          <div class="period-dates">1 — 14 июня</div>
+          <p class="period-text" id="r-start"></p>
+        </div>
+        <div class="period-card">
+          <div class="period-label">Середина месяца</div>
+          <div class="period-dates">15 — 21 июня</div>
+          <p class="period-text" id="r-mid"></p>
+        </div>
+        <div class="period-card">
+          <div class="period-label">Конец месяца</div>
+          <div class="period-dates">22 — 30 июня</div>
+          <p class="period-text" id="r-end"></p>
+        </div>
+      </div>
+      <div class="energy-row">
+        <div class="energy-card"><span class="energy-icon">💫</span><div><div class="energy-label">Главная тема</div><div class="energy-value" id="r-theme"></div></div></div>
+        <div class="energy-card"><span class="energy-icon">⚡</span><div><div class="energy-label">Лучший период</div><div class="energy-value" id="r-best"></div></div></div>
+        <div class="energy-card"><span class="energy-icon">🌑</span><div><div class="energy-label">Осторожно</div><div class="energy-value" id="r-warn"></div></div></div>
+      </div>
+      <div class="disclaimer">
+        <span class="disclaimer-icon">☽</span>
+        <p class="disclaimer-text"><strong>Это общий прогноз по знаку Солнца.</strong> Он показывает общие тенденции месяца для вашего знака. Личный прогноз строится по дате, времени и месту рождения — там конкретные даты событий, ваши личные периоды и точная стратегия действий.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="cta-section">
+    <div class="cta-inner">
+      <div class="cta-eyebrow">Следующий шаг</div>
+      <h2 class="cta-title">Ваш личный<br><em>прогноз на июнь</em></h2>
+      <p class="cta-text">Общий прогноз — только верхушка. Ваша личная карта покажет точные даты событий, конкретные периоды для действий, решений и отдыха. Без общих слов — только про вас.</p>
+      <a href="https://taplink.ru/profile/17673531/pages/" class="cta-btn" target="_blank"><span>Заказать личный прогноз</span></a>
+      <p class="cta-note">Нужна дата, время и место рождения · Онлайн</p>
+    </div>
+  </section>
+
+  <div class="author-section">
+    <div class="author-name">Виктория Елькина</div>
+    <div class="author-title">Практикующий западный астролог</div>
+    <p class="author-bio">Работаю с натальной картой, прогностической астрологией и транзитами. Говорю простым языком — без пафоса и общих слов. Помогаю понять свои периоды и выстроить конкретную стратегию действий.</p>
+  </div>
+
+  <footer>
+    <div class="footer-legal">Самозанятый: Елькина Виктория Николаевна · ИНН: 632147092786</div>
+    <div class="footer-divider"></div>
+    <a href="https://disk.yandex.ru/d/2qjvo0xlGiA_Vw" class="footer-link" target="_blank">Юридические документы</a>
+    <div class="footer-divider"></div>
+    <div class="footer-legal">© 2026 Виктория Елькина</div>
+  </footer>
+
+</div>
+
+<script>
+// ========== SPACE CANVAS ==========
+const canvas = document.getElementById('space-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, stars = [], planets = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+function initStars() {
+  stars = [];
+  for (let i = 0; i < 280; i++) {
+    stars.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.2 + 0.2,
+      a: Math.random(), da: (Math.random() - 0.5) * 0.008,
+      gold: Math.random() < 0.08
+    });
+  }
+}
+
+function initPlanets() {
+  planets = [
+    // Large distant planet — top right
+    { x: W * 0.82, y: H * 0.18, r: 110, color: '#1a2240', ring: true, ringColor: 'rgba(180,150,80,0.18)', tilt: 0.35, glow: 'rgba(100,130,200,0.12)' },
+    // Medium planet — bottom left
+    { x: W * 0.12, y: H * 0.75, r: 68, color: '#1e1528', ring: false, glow: 'rgba(150,80,180,0.1)' },
+    // Small planet — mid right
+    { x: W * 0.92, y: H * 0.55, r: 32, color: '#1a2a1a', ring: false, glow: 'rgba(60,160,80,0.08)' },
+  ];
+}
+
+function drawPlanet(p) {
+  ctx.save();
+  // glow
+  const g = ctx.createRadialGradient(p.x, p.y, p.r * 0.5, p.x, p.y, p.r * 2.5);
+  g.addColorStop(0, p.glow);
+  g.addColorStop(1, 'transparent');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // planet body gradient
+  const pg = ctx.createRadialGradient(p.x - p.r * 0.3, p.y - p.r * 0.3, p.r * 0.1, p.x, p.y, p.r);
+  pg.addColorStop(0, lighten(p.color, 30));
+  pg.addColorStop(0.6, p.color);
+  pg.addColorStop(1, darken(p.color, 20));
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+  ctx.fillStyle = pg;
+  ctx.fill();
+
+  // subtle bands
+  for (let i = 0; i < 3; i++) {
+    const by = p.y + (i - 1) * p.r * 0.28;
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(p.x, by, p.r, p.r * 0.12, 0, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.025)';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // ring
+  if (p.ring) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.tilt || 0.3);
+    ctx.scale(1, 0.28);
+    for (let ri = 0; ri < 3; ri++) {
+      const rr = p.r * (1.5 + ri * 0.28);
+      const rw = p.r * 0.18;
+      ctx.beginPath();
+      ctx.arc(0, 0, rr + rw, 0, Math.PI * 2);
+      ctx.arc(0, 0, rr, 0, Math.PI * 2, true);
+      ctx.fillStyle = `rgba(180,150,80,${0.12 - ri * 0.03})`;
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // terminator shadow
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+  ctx.clip();
+  const sg = ctx.createRadialGradient(p.x + p.r * 0.5, p.y, 0, p.x + p.r * 0.5, p.y, p.r * 1.2);
+  sg.addColorStop(0, 'transparent');
+  sg.addColorStop(1, 'rgba(0,0,5,0.7)');
+  ctx.fillStyle = sg;
+  ctx.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+  ctx.restore();
+
+  ctx.restore();
+}
+
+function lighten(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.min(255, (n >> 16) + amt);
+  const g = Math.min(255, ((n >> 8) & 0xff) + amt);
+  const b = Math.min(255, (n & 0xff) + amt);
+  return `rgb(${r},${g},${b})`;
+}
+function darken(hex, amt) { return lighten(hex, -amt); }
+
+let t = 0;
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  // deep space bg
+  const bg = ctx.createRadialGradient(W * 0.3, H * 0.2, 0, W * 0.5, H * 0.5, Math.max(W, H));
+  bg.addColorStop(0, '#0e1020');
+  bg.addColorStop(0.5, '#07080f');
+  bg.addColorStop(1, '#06060f');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // nebula wisps
+  const neb1 = ctx.createRadialGradient(W * 0.15, H * 0.3, 0, W * 0.15, H * 0.3, W * 0.4);
+  neb1.addColorStop(0, 'rgba(58,80,160,0.07)');
+  neb1.addColorStop(1, 'transparent');
+  ctx.fillStyle = neb1; ctx.fillRect(0, 0, W, H);
+
+  const neb2 = ctx.createRadialGradient(W * 0.8, H * 0.7, 0, W * 0.8, H * 0.7, W * 0.35);
+  neb2.addColorStop(0, 'rgba(120,50,160,0.06)');
+  neb2.addColorStop(1, 'transparent');
+  ctx.fillStyle = neb2; ctx.fillRect(0, 0, W, H);
+
+  // stars
+  t += 0.01;
+  for (const s of stars) {
+    s.a += s.da;
+    if (s.a > 1 || s.a < 0) s.da *= -1;
+    ctx.globalAlpha = Math.max(0.1, s.a);
+    ctx.fillStyle = s.gold ? '#C4A35A' : '#ffffff';
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // planets
+  for (const p of planets) drawPlanet(p);
+
+  requestAnimationFrame(draw);
+}
+
+window.addEventListener('resize', () => { resize(); initStars(); initPlanets(); });
+resize(); initStars(); initPlanets(); draw();
+
+// ========== FORECAST DATA ==========
+const data = {
+  aries: {
+    glyph: '♈', name: 'Овна',
+    // Новолуние 15.06 в Близнецах → 3 дом (общение, переговоры)
+    // Полнолуние 30.06 в Козероге → 10 дом (карьера, публичность)
+    // Венера+Юпитер во Льве → 5 дом (творчество, романтика, дети)
+    // Марс в Близнецах → 3 дом
+    start: 'Начало июня — Меркурий активизирует вашу зону общения и переговоров. Идеи приходят быстро, коммуникации работают хорошо. <strong>9 июня</strong> — Венера соединяется с Юпитером в зоне творчества и романтики: один из лучших дней для любви, удовольствий и творческих начинаний. Используйте его — такое бывает раз в год.',
+    mid: '<strong>15 июня</strong> — новолуние в вашем 3-м доме. Мощный старт нового цикла в общении, переговорах, обучении. Подписывайте договоры, запускайте переговоры, начинайте учиться. <strong>13 июня</strong> Венера переходит в 5-й дом — романтика, творчество и радость жизни усиливаются. Хороший период для свиданий и ярких впечатлений.',
+    end: 'Конец июня — карьерный подъём. <strong>30 июня</strong> полнолуние в вашем 10-м доме: всё, что строили в профессиональной сфере, выходит на пик — результаты становятся видимыми. Юпитер надолго закрепляется в 5-м доме — начинается год творческого роста и удовольствий. <strong>После 29-го</strong> замедлите переговоры и переписку.',
+    theme: 'Общение и карьерный рост', best: '9 и 15 июня', warn: 'После 29 июня'
+  },
+  taurus: {
+    glyph: '♉', name: 'Тельца',
+    // Новолуние 15.06 в Близнецах → 2 дом (деньги, ресурсы)
+    // Полнолуние 30.06 в Козероге → 9 дом (путешествия, обучение, расширение)
+    // Венера+Юпитер во Льве → 4 дом (дом, семья, корни)
+    // Марс в Близнецах → 2 дом
+    start: 'Начало июня — деньги и личные ресурсы в фокусе. Хорошее время для финансовых решений, переговоров о доходе, новых источников заработка. <strong>9 июня</strong> — Венера встречается с Юпитером в вашем 4-м доме: тепло в семье, возможны приятные перемены дома или в отношениях с близкими.',
+    mid: '<strong>15 июня</strong> — новолуние прямо в вашем 2-м доме. Мощный старт нового финансового цикла — самое время запускать то, что должно приносить доход. Поднимайте чек, выходите с предложениями, открывайте новые источники. <strong>13 июня</strong> Венера переходит в 4-й дом — домашние дела и семья требуют внимания и приносят радость.',
+    end: 'Конец июня — расширение горизонтов. <strong>30 июня</strong> полнолуние в вашем 9-м доме: завершается цикл в сфере обучения, путешествий или ваших убеждений. Юпитер закрепляется в 4-м доме — начинается год роста в семейной теме и личном пространстве. <strong>После 29-го</strong> не подписывайте финансовые документы.',
+    theme: 'Деньги и семейный уют', best: '9 и 15 июня', warn: 'После 29 июня'
+  },
+  gemini: {
+    glyph: '♊', name: 'Близнецов',
+    // Новолуние 15.06 в Близнецах → 1 дом (личность, тело, старт)
+    // Полнолуние 30.06 в Козероге → 8 дом (чужие ресурсы, трансформация)
+    // Венера+Юпитер во Льве → 3 дом (общение, ближайшее окружение)
+    // Марс в Близнецах → 1 дом
+    start: 'Июнь — ваш месяц. Меркурий в Раке усиливает вашу интуицию, слова идут из сердца. <strong>9 июня</strong> — Венера соединяется с Юпитером в вашем 3-м доме: удача в переговорах, общении, продажах. Пишите, звоните, предлагайте — день максимально работает на вас.',
+    mid: '<strong>15 июня</strong> — новолуние в вашем 1-м доме. Личный старт нового цикла — самый сильный момент года для новых начинаний, перемен во внешности и самопозиционировании. Загадывайте о себе. <strong>28 июня</strong> Марс приходит в ваш знак — энергия и решительность резко возрастут.',
+    end: 'Конец июня — тема глубоких изменений. <strong>30 июня</strong> полнолуние в вашем 8-м доме: завершается что-то серьёзное — в деньгах, отношениях или внутри вас. Юпитер закрепляется в 3-м доме — начинается год роста через слово, обучение и коммуникации. <strong>29 июня</strong> ваш Меркурий уходит в ретро — вы почувствуете это сильнее других.',
+    theme: 'Личный старт и сила слова', best: '15 июня', warn: 'После 29 июня'
+  },
+  cancer: {
+    glyph: '♋', name: 'Рака',
+    // Новолуние 15.06 в Близнецах → 12 дом (уединение, завершения, тайное)
+    // Полнолуние 30.06 в Козероге → 7 дом (партнёрство, отношения)
+    // Венера+Юпитер во Льве → 2 дом (деньги, ресурсы, самооценка)
+    // Марс в Близнецах → 12 дом
+    start: 'Начало июня — тихий, внутренний период. Меркурий входит в ваш знак — мысли глубокие, интуиция острая. Время завершать, отпускать, готовиться к своему сезону. <strong>9 июня</strong> — Венера встречается с Юпитером в вашем 2-м доме: неожиданная удача в деньгах или ощущение собственной ценности резко возрастает.',
+    mid: '<strong>15 июня</strong> — новолуние в вашем 12-м доме. Не для запусков — для внутренней работы, отдыха, завершений. С 21 июня Солнце входит в ваш знак — сезон Рака открыт, вы в центре энергии. <strong>13 июня</strong> Венера уходит во 2-й дом — деньги и самооценка на подъёме.',
+    end: 'Конец июня — партнёрство выходит на первый план. <strong>30 июня</strong> полнолуние в вашем 7-м доме: отношения достигают кульминации — что-то важное завершается или выходит на новый уровень. Юпитер закрепляется во 2-м доме — начинается год финансового роста. Хорошие перспективы для дохода.',
+    theme: 'Деньги и отношения', best: '21–28 июня', warn: 'Новолуние — не для запусков'
+  },
+  leo: {
+    glyph: '♌', name: 'Льва',
+    // Новолуние 15.06 в Близнецах → 11 дом (друзья, команда, цели)
+    // Полнолуние 30.06 в Козероге → 6 дом (работа, здоровье, режим)
+    // Венера+Юпитер во Льве → 1 дом (личность, внешность, старт)
+    // Марс в Близнецах → 11 дом
+    start: 'Начало июня — социальная активность и командная работа. Дружба, нетворкинг, совместные проекты — всё это работает хорошо. <strong>9 июня</strong> — Венера встречается с Юпитером прямо в вашем 1-м доме. Это мощно: вас видят, к вам тянутся, ваша привлекательность и удача на максимуме.',
+    mid: '<strong>13 июня</strong> — Венера входит в ваш знак. Начинается один из лучших ваших периодов в году: красота, обаяние, деньги — всё идёт легче. <strong>15 июня</strong> — новолуние в вашем 11-м доме: новый цикл в дружбе, команде и целях на будущее. Хорошее время для новых знакомств и совместных начинаний.',
+    end: '<strong>30 июня</strong> — двойной удар: полнолуние в вашем 6-м доме (рабочие итоги, здоровье) и Юпитер входит в ваш 1-й дом. Это очень серьёзно — начинается новый большой цикл роста лично для вас, который продлится год. Что посеете в конце июня — будет расти весь следующий год.',
+    theme: 'Начало года личной удачи', best: '13–30 июня', warn: 'После 29 июня'
+  },
+  virgo: {
+    glyph: '♍', name: 'Девы',
+    // Новолуние 15.06 в Близнецах → 10 дом (карьера, публичность, репутация)
+    // Полнолуние 30.06 в Козероге → 5 дом (творчество, дети, романтика)
+    // Венера+Юпитер во Льве → 12 дом (тайное, уединение, завершения)
+    // Марс в Близнецах → 10 дом
+    start: 'Начало июня — карьера и репутация в фокусе. Хорошее время для важных профессиональных решений. <strong>9 июня</strong> — Венера встречается с Юпитером в вашем 12-м доме: удача может прийти неожиданно, через скрытые каналы или людей из прошлого. Также хороший день для духовных практик и отдыха.',
+    mid: '<strong>15 июня</strong> — новолуние в вашем 10-м доме. Мощный профессиональный старт — самое время заявлять о себе, запускать новые проекты, выходить на новую аудиторию. <strong>13 июня</strong> Венера уходит в 12-й дом — период для внутренней работы, не для публичных любовных историй.',
+    end: 'Конец июня — творчество и личная жизнь оживают. <strong>28 июня</strong> Марс активизирует вашу карьерную зону — дел станет больше, энергия на работе возрастёт. <strong>30 июня</strong> полнолуние в вашем 5-м доме: завершается цикл в теме творчества, романтики или отношений с детьми. <strong>После 29-го</strong> перепроверяйте рабочие детали — Меркурий ваш.',
+    theme: 'Карьерный рывок', best: '15 июня', warn: 'После 29 июня'
+  },
+  libra: {
+    glyph: '♎', name: 'Весов',
+    // Новолуние 15.06 в Близнецах → 9 дом (путешествия, обучение, расширение)
+    // Полнолуние 30.06 в Козероге → 4 дом (дом, семья, корни)
+    // Венера+Юпитер во Льве → 11 дом (друзья, команда, мечты)
+    // Марс в Близнецах → 9 дом
+    start: 'Начало июня — расширение и рост. Обучение, дальние планы, новые горизонты — всё это открывается. <strong>9 июня</strong> — Венера встречается с Юпитером в вашем 11-м доме: удача через дружбу, команду и социальные связи. Хороший день для нетворкинга и совместных планов.',
+    mid: '<strong>15 июня</strong> — новолуние в вашем 9-м доме. Новый цикл в обучении, путешествиях, расширении мировоззрения. Записывайтесь на курсы, планируйте поездки, запускайте всё, что связано с ростом. <strong>13 июня</strong> Венера уходит в 11-й дом — дружба и командные проекты приносят радость.',
+    end: 'Конец июня — домашние и семейные итоги. <strong>30 июня</strong> полнолуние в вашем 4-м доме: что-то важное завершается в теме дома, семьи или отношений с родителями. Могут всплыть давние семейные вопросы. Юпитер закрепляется в 11-м доме — начинается год роста через команду и социальные связи.',
+    theme: 'Рост и семейные итоги', best: '9 и 15 июня', warn: 'После 29 июня'
+  },
+  scorpio: {
+    glyph: '♏', name: 'Скорпиона',
+    // Новолуние 15.06 в Близнецах → 8 дом (чужие ресурсы, трансформация, глубина)
+    // Полнолуние 30.06 в Козероге → 3 дом (общение, переговоры, ближайшее окружение)
+    // Венера+Юпитер во Льве → 10 дом (карьера, публичность, репутация)
+    // Марс в Близнецах → 8 дом
+    start: 'Начало июня — глубокие финансовые и партнёрские вопросы в фокусе. Хорошее время для работы с чужими ресурсами, инвестициями, сложными переговорами. <strong>9 июня</strong> — Венера встречается с Юпитером в вашем 10-м доме: карьерная удача, признание, возможность заявить о себе профессионально.',
+    mid: '<strong>15 июня</strong> — новолуние в вашем 8-м доме. Мощный старт нового цикла трансформации: финансовые изменения, работа с глубинными страхами, вопросы доверия и близости. <strong>13 июня</strong> Венера уходит в 10-й дом — карьера и публичность становятся привлекательнее. Хорошее время для продвижения.',
+    end: 'Конец июня — общение выходит на первый план. <strong>28 июня</strong> Марс активизирует ваш 8-й дом — решительность и глубина усиливаются. <strong>30 июня</strong> полнолуние в вашем 3-м доме: завершается важный цикл в переговорах или отношениях с ближайшим окружением. Юпитер закрепляется в 10-м доме — год карьерного роста.',
+    theme: 'Трансформация и карьера', best: '9 и 15 июня', warn: 'После 29 июня'
+  },
+  sagittarius: {
+    glyph: '♐', name: 'Стрельца',
+    // Новолуние 15.06 в Близнецах → 7 дом (партнёрство, отношения)
+    // Полнолуние 30.06 в Козероге → 2 дом (деньги, ресурсы, ценность)
+    // Венера+Юпитер во Льве → 9 дом (ваш дом — расширение, свобода, смысл)
+    // Марс в Близнецах → 7 дом
+    start: 'Начало июня — партнёрство и отношения в центре. Хорошее время для важных разговоров в паре или деловых союзов. <strong>9 июня</strong> — Венера встречается с Юпитером прямо в вашем 9-м доме. Это ваша зона — удача, расширение, смысл жизни на подъёме. Один из лучших ваших дней в году.',
+    mid: '<strong>15 июня</strong> — новолуние в вашем 7-м доме. Новый цикл в партнёрстве — личном или деловом. Хорошее время для новых союзов и прояснения отношений. <strong>28 июня</strong> Марс активизирует эту же зону — партнёрские вопросы потребуют решительных действий.',
+    end: 'Конец июня — финансовые итоги. <strong>30 июня</strong> полнолуние в вашем 2-м доме: денежный цикл достигает кульминации — результаты видны. Юпитер надолго закрепляется в вашем 9-м доме — начинается большой год расширения, смыслов и свободы. <strong>После 29-го</strong> не спешите с договорённостями.',
+    theme: 'Партнёрство и расширение', best: '9 июня', warn: 'После 29 июня'
+  },
+  capricorn: {
+    glyph: '♑', name: 'Козерога',
+    // Новолуние 15.06 в Близнецах → 6 дом (работа, здоровье, режим)
+    // Полнолуние 30.06 в Козероге → 1 дом (личность, тело, личный пик)
+    // Венера+Юпитер во Льве → 8 дом (чужие ресурсы, трансформация)
+    // Марс в Близнецах → 6 дом
+    start: 'Начало июня — работа, здоровье и режим в фокусе. Хорошее время для выстраивания процессов, заботы о теле. <strong>9 июня</strong> — Венера встречается с Юпитером в вашем 8-м доме: возможна удача через партнёрские деньги, инвестиции или неожиданные финансовые поступления.',
+    mid: '<strong>15 июня</strong> — новолуние в вашем 6-м доме. Новый рабочий цикл — отличный момент для запуска новых рабочих процессов, смены режима, заботы о здоровье. <strong>28 июня</strong> Марс активизирует эту же зону — рабочих задач станет больше, энергия на работе возрастёт.',
+    end: '<strong>30 июня</strong> — полнолуние прямо в вашем 1-м доме. Это личный пик месяца: что-то важное завершается в вашей жизни, вы сами на виду. Одновременно Юпитер уходит из вашей зоны — большой цикл, который шёл через вас, закрывается. Время подводить итоги года.',
+    theme: 'Личный пик и итоги', best: '15 июня', warn: '30 июня — личный пик'
+  },
+  aquarius: {
+    glyph: '♒', name: 'Водолея',
+    // Новолуние 15.06 в Близнецах → 5 дом (творчество, романтика, дети)
+    // Полнолуние 30.06 в Козероге → 12 дом (тайное, завершения, уединение)
+    // Венера+Юпитер во Льве → 7 дом (партнёрство, отношения)
+    // Марс в Близнецах → 5 дом
+    start: 'Начало июня — творчество, романтика и радость жизни оживают. Хорошее время для всего, что приносит удовольствие. <strong>9 июня</strong> — Венера встречается с Юпитером в вашем 7-м доме: один из лучших дней года для отношений. Тепло, взаимопонимание, возможность выйти на новый уровень в паре.',
+    mid: '<strong>15 июня</strong> — новолуние в вашем 5-м доме. Новый творческий цикл — самое время начинать то, что давно хотели создать, запускать свой проект, влюбляться. <strong>28 июня</strong> Марс активизирует эту же зону — энергии для творчества и действий станет больше.',
+    end: 'Конец июня — время для тишины и внутренней работы. <strong>30 июня</strong> полнолуние в вашем 12-м доме: что-то завершается в скрытой сфере — отпустите то, что больше не служит. Юпитер закрепляется в вашем 7-м доме — начинается год роста в партнёрстве и отношениях.',
+    theme: 'Творчество и партнёрство', best: '9 и 15 июня', warn: 'После 29 июня'
+  },
+  pisces: {
+    glyph: '♓', name: 'Рыб',
+    // Новолуние 15.06 в Близнецах → 4 дом (дом, семья, корни)
+    // Полнолуние 30.06 в Козероге → 11 дом (друзья, команда, мечты)
+    // Венера+Юпитер во Льве → 6 дом (работа, здоровье, режим)
+    // Марс в Близнецах → 4 дом
+    start: 'Начало июня — дом, семья и внутреннее пространство в фокусе. Хорошее время для домашних дел и разговоров с близкими. <strong>9 июня</strong> — Венера встречается с Юпитером в вашем 6-м доме: удача в рабочих делах, возможно приятное на работе или улучшение здоровья.',
+    mid: '<strong>15 июня</strong> — новолуние в вашем 4-м доме. Новый домашний цикл — хорошее время для переезда, ремонта, важных семейных решений или работы с корнями и родом. <strong>28 июня</strong> Марс активизирует ту же зону — семейные дела потребуют решительности.',
+    end: 'Конец июня — социальная активность и дружба. <strong>30 июня</strong> полнолуние в вашем 11-м доме: завершается цикл в дружбе или командных проектах — что-то важное в этой теме достигает результата. Юпитер закрепляется в вашем 6-м доме — начинается год роста через профессионализм и заботу о здоровье.',
+    theme: 'Дом и профессиональный рост', best: '9 и 15 июня', warn: 'После 29 июня'
+  }
+};
+
+function showResult(sign) {
+  document.querySelectorAll('.sign-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-sign="${sign}"]`).classList.add('active');
+  const d = data[sign];
+  document.getElementById('r-glyph').textContent = d.glyph;
+  document.getElementById('r-name').textContent = d.name;
+  document.getElementById('r-start').innerHTML = d.start;
+  document.getElementById('r-mid').innerHTML = d.mid;
+  document.getElementById('r-end').innerHTML = d.end;
+  document.getElementById('r-theme').textContent = d.theme;
+  document.getElementById('r-best').textContent = d.best;
+  document.getElementById('r-warn').textContent = d.warn;
+  const card = document.getElementById('result-card');
+  card.style.display = 'block';
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'fadeUp 0.6s ease forwards';
+  setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+</script>
+</body>
+</html>
